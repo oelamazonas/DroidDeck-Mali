@@ -1,5 +1,14 @@
 # DroidDeck on Redmi K Pad (Dimensity 9400+ / MT8799)
 
+> **Superseded by upstream (2026-11).** The official DroidDeck app now has an experimental Vulkan
+> bridge for non-Adreno GPUs (**Settings → GPU not supported → Mali bridge**). On the Redmi K Pad,
+> official 0.4.0 with the PR #1587 test build renders the Steam UI smoothly, which is exactly what
+> this fork set out to do — **use the official app, not this fork's builds.**
+>
+> What stays useful here: the [UI acceleration postmortem](docs/UI-ACCELERATION-POSTMORTEM.md)
+> (why CEF cannot take the GPU path without a DRM render node) and two fixes worth upstreaming if
+> they are not there yet — single-flight `XvfbHost` and automatic Xvfb for kbase drivers.
+
 **Status: initial run achieved** — Steam Big Picture runs on the tablet, Windows games launch from
 the library and render, and input reaches the game.
 

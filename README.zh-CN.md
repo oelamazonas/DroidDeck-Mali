@@ -1,5 +1,13 @@
 # 基于红米 K Pad（天玑 9400+ / MT8799）的 DroidDeck 支持开发
 
+> **已被上游取代（2026-11）。** 官方 DroidDeck 已为非 Adreno GPU 加入实验性 Vulkan 桥接
+> （**配置 → GPU 不受支持 → Mali 桥接**）。在红米 K Pad 上，官方 0.4.0 装上 PR #1587 测试构建后
+> Steam UI 已能流畅运行，这正是本分支当初要做的事 —— **请使用官方版本，而不是本分支的构建。**
+>
+> 这里仍然有价值的内容：[UI 加速复盘](docs/UI-ACCELERATION-POSTMORTEM.md)（没有 DRM render node 时
+> 为什么 CEF 走不了 GPU 路径），以及两个值得上游的修复 —— `XvfbHost` 单飞、以及 kbase 驱动自动启用
+> Xvfb。
+
 **当前状态：已实现初步运行目标**——Steam 大屏界面可在平板上运行，Windows 游戏可从库中启动并出
 画面，触控/键盘/手柄可进入游戏。
 
