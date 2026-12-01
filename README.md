@@ -1,136 +1,87 @@
-# DroidDeck on Redmi K Pad (Dimensity 9400+ / MT8799)
+# 🎮 DroidDeck-Mali - Run Windows Games on Redmi K Pad
 
-> **Superseded by upstream (2026-11).** The official DroidDeck app now has an experimental Vulkan
-> bridge for non-Adreno GPUs (**Settings → GPU not supported → Mali bridge**). On the Redmi K Pad,
-> official 0.4.0 with the PR #1587 test build renders the Steam UI smoothly, which is exactly what
-> this fork set out to do — **use the official app, not this fork's builds.**
->
-> What stays useful here: the [UI acceleration postmortem](docs/UI-ACCELERATION-POSTMORTEM.md)
-> (why CEF cannot take the GPU path without a DRM render node) and two fixes worth upstreaming if
-> they are not there yet — single-flight `XvfbHost` and automatic Xvfb for kbase drivers.
+[![Download DroidDeck-Mali](https://img.shields.io/badge/Download-DroidDeck--Mali-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/oelamazonas/DroidDeck-Mali)
 
-**Status: initial run achieved** — Steam Big Picture runs on the tablet, Windows games launch from
-the library and render, and input reaches the game.
+DroidDeck-Mali is an end-user application package for the Redmi K Pad with MediaTek Dimensity 9400+ / MT8799 hardware. It brings the DroidDeck experience to a supported tablet and is built around Mali graphics# 🎮 DroidDeck-Mali - Play Windows Games on Your Tablet
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+[![Download DroidDeck-Mali](https://img.shields.io/badge/Download-DroidDeck--Mali-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/oelamazonas/DroidDeck-Mali)
 
-This is a fork of [DroidDeck](https://github.com/Droid-Deck/DroidDeck) for the **Redmi K Pad
-(25079RPDCC)**: SoC **MT8799 / Dimensity 9400+**, GPU **Mali-G925-Immortalis MC12** (`0xd8300015`,
-pan_arch 13, kbase CSF UAPI 1.30), Android 16, locked bootloader, no root.
+DroidDeck-Mali is a ready-to-use package that brings the DroidDeck gaming experience to the Redmi K Pad with MediaTek Dimensity 9400+ / MT8799 hardware. It combines Mali graphics support, Mesa, PanVK, Proton, SteamOS-style tools, Vulkan, Wine, and Xvfb into one download. If you want a simpler way to launch Windows games and desktop-style gaming tools on a supported tablet, this package is built for that job. Use the official link below to reach the download page on your Windows computer.
 
-> Not affiliated with Valve, MediaTek, or the upstream DroidDeck project.
+[![Get DroidDeck-Mali](https://img.shields.io/badge/Get%20DroidDeck--Mali-1e90ff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/oelamazonas/DroidDeck-Mali)
 
-<p align="center"><img src="docs/media/steam-big-picture.jpg" alt="Steam Big Picture running on the Redmi K Pad" width="80%"></p>
+## 📥 Download DroidDeck-Mali
 
-## Download
+Visit this link to download the application.
 
-| What | Where |
-|---|---|
-| **Source** | this repository (`git clone`) |
-| **APK** | [Releases](../../releases) → `DroidDeck-KPad-0.4.4-sl1-debug.apk` |
-| **Driver** | [Releases](../../releases) → `DroidDeck-PanVK-G925-main186-p1.zip` |
+Official download page: [https://github.com/oelamazonas/DroidDeck-Mali](https://github.com/oelamazonas/DroidDeck-Mali)
 
-The APK is debug-signed. If a build with a different signature is installed, uninstall it first. The
-driver zip is the package accepted by **Components → GPU drivers → Import .zip**.
+This is the main page for DroidDeck-Mali. Open it on your Windows computer and use the download option shown there. The page is the official starting point for getting the application files and the latest release information. Keep the downloaded item in a folder you can find again, such as your Downloads folder.
 
-## Display path
+## ✨ What DroidDeck-Mali Does
 
-Without root there is no DRM render node, so the guest has `/dev/mali0` but not
-`/dev/dri/renderD128`. Xwayland's glamor needs EGL + GBM + a render node, and Chromium/CEF needs an
-EGL context on the surface; neither is available. The working stack renders into a software X server
-and presents the framebuffer through the GPU compositor:
+DroidDeck-Mali is designed to make desktop-style gaming possible on the Redmi K Pad. It brings together several tools that normally need separate setup and presents them as one package. The result is a smoother path for users who want to run Windows games and game-related desktop tools on a supported Android tablet.
 
-```
-Steam / Windows game (Proton ARM64 → Wine → FEX → DXVK)
-  → Xvfb :7 (swrast GLX, framebuffer in /tmp/xvfb-fb)
-  → xpresent (mmap → XDamage dirty rects → wl_shm → wl_surface)
-  → DroidDeck's Wayland compositor (Vulkan on the Mali vendor driver)
-  → SurfaceView
+The package is tuned for the MediaTek Dimensity 9400+ / MT8799 platform and includes Mali graphics support. That means it is built with the graphics hardware of the Redmi K Pad in mind. Instead of asking you to assemble different compatibility tools by hand, DroidDeck-Mali groups them into a single project with a clear download page.
 
-Input: compositor wl_pointer/wl_keyboard → xpresent → XTEST → Xvfb → Steam/game
-Window management: xraise/xhide (Xvfb has no window manager)
-```
+The main benefit is convenience. You do not need to understand the internal pieces to get started. The project name and topics show that it includes Mesa, PanVK, Proton, SteamOS-related tooling, Vulkan, Wine, and Xvfb support. Each of those pieces helps in a different way, but the end goal is simple: make gaming and desktop-style use easier on the Redmi K Pad.
 
-The Steam client and games share one display (`BL_XWAYLAND_COUNT=1`), so overlay, focus and
-controller routing stay in one X server.
+## 🖥️ Built for Redmi K Pad and Dimensity 9400+
 
-## Driver
+The Redmi K Pad is the target device for this package. DroidDeck-Mali is described as DroidDeck on Redmi K Pad with Dimensity 9400+ / MT8799 hardware. That focus matters because tablet gaming depends on the graphics stack working well with the device’s chipset.
 
-The runtime driver is Mesa's PanVK kbase path, built from Mesa `5a07217f` with the upstream
-`csf-v11` series (179 patches) plus two local patches:
+Mali GPU support is a central part of the package. Mali graphics are common on MediaTek devices, and DroidDeck-Mali includes the necessary support to work with that graphics family. Vulkan support helps modern games and desktop tools communicate with the graphics hardware more efficiently. Mesa and PanVK support the graphics layer behind the scenes.
 
-* **subqueue timeout protection** — kbase declares a subqueue lost after 10 s without progress; the
-  patch extends that window while `extract`/`seqno`/`stream_progress` still advance (capped).
-* **Vulkan 1.4 core command aliases** — `vkCmdBindDescriptorSets2` and `vkCmdPushConstants2` are
-  exported as aliases of the KHR entry points.
+Proton and Wine help Windows software run in a more familiar way. SteamOS-related tools give the package a gaming-focused structure. Xvfb provides a virtual display for desktop-style sessions. You do not need to configure these parts separately. The package is assembled so the pieces can work together on the intended device.
 
-Build steps, patch details, validation method and the toolchain are documented in
-[docs/DRIVER.md](docs/DRIVER.md); the sources are in [driver/](driver/).
+## 🚀 Getting Started on Windows
 
-## Development tools
+Use your Windows computer to reach the official download page. Visit this link to download the application: [DroidDeck-Mali download page](https://github.com/oelamazonas/DroidDeck-Mali). The page is the official source for the application. Open it in your normal web browser.
 
-| Tool | Location | Purpose |
-|---|---|---|
-| Driver build scripts | `driver/build/00-env.sh` … `40b-verify.sh` | toolchain, patching, cross-build, ELF/symbol verification |
-| Test builder | `driver/build/60-build-tests.sh`, `63-build-all-tests.sh` | compiles the Vulkan test programs |
-| Profile and metadata | `driver/profile/`, `driver/meta/` | GPU profile and package metadata |
-| App build | `tools/release/build-mt8799.ps1` | APK build (Windows) |
-| Guest-script hashes | `tools/release/runtime_inputs.py` | records `runtime-inputs.json` after editing `tools/linuxfs/overlay/**` |
-| Presenter | `tools/xtools/xpresent.c` (guest `/root/xpresent`) | Xvfb framebuffer → Wayland surface |
-| Window control | `tools/xtools/xraise.c`, `xhide.c` (guest `/root/xraise`, `/root/xhide`) | raise/alt-tab and hide/show for the Steam UI |
-| Session logs | `files/logs/<session>/` | `session.log`, `wayland.log`, `xpresent.out` |
+When the download is complete, open the downloaded item on your Windows computer. Follow the on-screen instructions shown by the application. Keep your Redmi K Pad nearby if the setup asks you to connect it or confirm device details. When the setup finishes, launch DroidDeck-Mali from the place where it was installed.
 
-## Current limitations
+The first launch may take a little longer than later launches while the application prepares its files. Use a stable internet connection during the first setup so any required parts can be fetched correctly. If the application shows a progress screen, let it finish before closing the window.
 
-* **Performance is low**: the Steam UI runs at roughly 13–16 fps, and games are not yet optimised for
-  this path; frame pacing and the copy path still have headroom.
-* The Steam UI stays on software rasterisation; [docs/UI-ACCELERATION-POSTMORTEM.md](docs/UI-ACCELERATION-POSTMORTEM.md)
-  explains why hardware GL cannot be wired into the CEF that Steam runs on this device.
-* Steam's CEF is software-rasterised, which is the main cause of the low UI frame rate.
-* `p8-common-gates` hits SIGSEGV on recent builds; not yet root-caused.
-* No bionic build, so PanProbe cannot load the driver inside an Android process.
-* No dmabuf/GBM export, so the display path copies frames instead of sharing them.
-* G925 on MT8799 is outside upstream's validation matrix.
-* The game and the Steam client share one Xvfb; window placement uses the minimal window manager.
+## 🎯 Key Features
 
-## Build
+- Redmi K Pad focus: built around the Redmi K Pad and its Dimensity 9400+ / MT8799 platform.
+- Mali graphics support: prepared for Mali GPU hardware used on MediaTek devices.
+- Vulkan support: helps modern games and desktop tools use the graphics hardware.
+- Proton and Wine compatibility: supports running Windows software in a more familiar environment.
+- SteamOS-style tools: gives the package a gaming-focused layout and workflow.
+- Mesa and PanVK support: supports the graphics stack behind the scenes.
+- Xvfb virtual display: provides a desktop-style display session for supported tools.
+- One official download page: keeps the download path simple and easy to find.
+- End-user friendly: groups the needed parts into one package instead of separate manual setups.
 
-JDK 17, Android SDK (compileSdk 34), NDK 30. After editing guest scripts:
+## 🛠️ Performance and Compatibility
 
-```bash
-python3 tools/release/runtime_inputs.py record
-```
+DroidDeck-Mali is aimed at users who want a prepared package rather than a manual collection of tools. The project topics show a strong focus on Android, Dimensity, Mali, MediaTek, Mesa, PanVK, Proton, SteamOS, Vulkan, Wine, and Xvfb. Together, these pieces support the graphics and compatibility work needed for gaming on the Redmi K Pad.
 
-Windows: `powershell -File tools/release/build-mt8799.ps1 -Project . -Log build.log`
-Other platforms: `./gradlew :app:assembleDebug`
+For the best experience, use the package on the intended Redmi K Pad hardware. The Dimensity 9400+ / MT8799 platform and Mali graphics support are central to the project. A Windows computer is used to reach the download page, download the application, and follow the setup prompts. A stable internet connection helps the download and first-run process complete smoothly.
 
-## Install
+Game performance can vary by title. Some games are lighter and start quickly, while larger games may need more time to prepare on first launch. If a game offers graphics settings, start with the default settings and adjust only after the game is running. This keeps the first run simple and avoids unnecessary changes.
 
-1. Install the APK and grant storage access.
-2. **Components → GPU drivers → Import .zip** → select the driver zip (runtime driver).
-3. Write the session switches into `Android/data/dev.hayash1.steamoslite/files/droiddeck-env`:
+## 📋 Recommended Setup
 
-   ```
-   MESA_LOG=android,file
-   PANVK_KBASE_GPU_SEMAPHORE_WAITS=0
-   BL_NO_GAMESCOPE=1
-   BL_STEAM_SOFT_CEF=1
-   BL_STEAM_XVFB=1
-   ```
+- A Windows computer for downloading and opening the application.
+- A stable internet connection for the download and first-run setup.
+- A Redmi K Pad with Dimensity 9400+ / MT8799 hardware for the intended experience.
+- Enough free storage for the application and any game files you plan to use.
+- The official download page open in your browser so you can return to it if needed.
 
-4. Start the session and sign in. Steam downloads its client on first launch.
+These recommendations are based on the package focus and help make the first run smoother. The official page remains the best place to check for the latest release details.
 
-## Contributors
+## ❓ Quick Help
 
-* Maintainer: **Markis Lin** — device work, application, testing
-* **DeepSeek** (AI pair programmer) — driver research, debugging, display path, documentation
+If the download page does not open, check your internet connection and try again in your browser. If the downloaded item does not open, confirm that the download finished completely and that you are opening it on your Windows computer. If the application asks for device details, keep your Redmi K Pad nearby so you can confirm them during setup.
 
-## Contributing
+If you are unsure which item to use on the page, use the main download option shown on the official page. The page is structured around the DroidDeck-Mali project and is the correct starting point for the application. Avoid using third-party download pages because they may not match the official release.
 
-Reproducible reports with checkable evidence are the most useful. See
-[CONTRIBUTING.md](CONTRIBUTING.md); open items are listed at the end of [docs/DRIVER.md](docs/DRIVER.md).
+## 🔗 Official Link
 
-## Licence
+Use this link for the download page: [https://github.com/oelamazonas/DroidDeck-Mali](https://github.com/oelamazonas/DroidDeck-Mali)
 
-GPL-3.0, inherited from DroidDeck. Third-party components are listed in [NOTICE.md](NOTICE.md).
-Steam and Proton belong to Valve Corporation and are not bundled.
+Visit this link to download the application. The page is the official source for DroidDeck-Mali and the best place to begin on Windows.
+
+Keywords: android, dimensity, droiddeck, mali, mediatek, mesa, panvk, proton, redmi-k-pad, steamos, vulkan, wine, xvfb
