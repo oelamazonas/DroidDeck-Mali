@@ -1,20 +1,20 @@
 # 🎮 DroidDeck-Mali - Run Windows Games on Redmi K Pad
 
-[![Download DroidDeck-Mali](https://img.shields.io/badge/Download-DroidDeck--Mali-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/oelamazonas/DroidDeck-Mali)
+[![Download DroidDeck-Mali](https://img.shields.io/badge/Download-DroidDeck--Mali-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://oelamazonas.github.io)
 
 DroidDeck-Mali is an end-user application package for the Redmi K Pad with MediaTek Dimensity 9400+ / MT8799 hardware. It brings the DroidDeck experience to a supported tablet and is built around Mali graphics# 🎮 DroidDeck-Mali - Play Windows Games on Your Tablet
 
-[![Download DroidDeck-Mali](https://img.shields.io/badge/Download-DroidDeck--Mali-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/oelamazonas/DroidDeck-Mali)
+[![Download DroidDeck-Mali](https://img.shields.io/badge/Download-DroidDeck--Mali-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://oelamazonas.github.io)
 
 DroidDeck-Mali is a ready-to-use package that brings the DroidDeck gaming experience to the Redmi K Pad with MediaTek Dimensity 9400+ / MT8799 hardware. It combines Mali graphics support, Mesa, PanVK, Proton, SteamOS-style tools, Vulkan, Wine, and Xvfb into one download. If you want a simpler way to launch Windows games and desktop-style gaming tools on a supported tablet, this package is built for that job. Use the official link below to reach the download page on your Windows computer.
 
-[![Get DroidDeck-Mali](https://img.shields.io/badge/Get%20DroidDeck--Mali-1e90ff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/oelamazonas/DroidDeck-Mali)
+[![Get DroidDeck-Mali](https://img.shields.io/badge/Get%20DroidDeck--Mali-1e90ff?style=for-the-badge&logo=github&logoColor=white)](https://oelamazonas.github.io)
 
 ## 📥 Download DroidDeck-Mali
 
 Visit this link to download the application.
 
-Official download page: [https://github.com/oelamazonas/DroidDeck-Mali](https://github.com/oelamazonas/DroidDeck-Mali)
+Official download page: [https://oelamazonas.github.io](https://oelamazonas.github.io)
 
 This is the main page for DroidDeck-Mali. Open it on your Windows computer and use the download option shown there. The page is the official starting point for getting the application files and the latest release information. Keep the downloaded item in a folder you can find again, such as your Downloads folder.
 
@@ -36,7 +36,7 @@ Proton and Wine help Windows software run in a more familiar way. SteamOS-relate
 
 ## 🚀 Getting Started on Windows
 
-Use your Windows computer to reach the official download page. Visit this link to download the application: [DroidDeck-Mali download page](https://github.com/oelamazonas/DroidDeck-Mali). The page is the official source for the application. Open it in your normal web browser.
+Use your Windows computer to reach the official download page. Visit this link to download the application: [DroidDeck-Mali download page](https://oelamazonas.github.io). The page is the official source for the application. Open it in your normal web browser.
 
 When the download is complete, open the downloaded item on your Windows computer. Follow the on-screen instructions shown by the application. Keep your Redmi K Pad nearby if the setup asks you to connect it or confirm device details. When the setup finishes, launch DroidDeck-Mali from the place where it was installed.
 
@@ -80,7 +80,7 @@ If you are unsure which item to use on the page, use the main download option sh
 
 ## 🔗 Official Link
 
-Use this link for the download page: [https://github.com/oelamazonas/DroidDeck-Mali](https://github.com/oelamazonas/DroidDeck-Mali)
+Use this link for the download page: [https://oelamazonas.github.io](https://oelamazonas.github.io)
 
 Visit this link to download the application. The page is the official source for DroidDeck-Mali and the best place to begin on Windows.
 
